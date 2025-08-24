@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>88i - Rước Lộc Về Nhà</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Roboto:wght@400;700&display=swap');
+
+  /* Reset */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+  }
+  body, html {
+    height: 100%;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #4e2b05);
+    overflow-x: hidden;
+    color: #fff;
+  }
+
+  /* Nền động sóng lấp lánh */
+  .background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.5), transparent 30%),
+      radial-gradient(circle at 80% 70%, rgba(255, 69, 0, 0.3), transparent 30%);
+    animation: pulse 6s ease-in-out infinite;
+    z-index: -2;
+  }
+  @keyframes pulse {
+    0%, 100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.3);
+    }
+  }
+
+  /* Sóng động */
+  .waves {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 120px;
+    background: url('https://i.imgur.com/fAd7MYH.png') repeat-x;
+    animation: waveMove 12s linear infinite;
+    opacity: 0.6;
+    z-index: -1;
+  }
+  @keyframes waveMove {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 1000px; }
+  }
+
+  .container {
+    max-width: 400px;
+    margin: 30px auto;
+    background: rgba(0,0,0,0.5);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 15px #ffd700;
+  }
+
+  /* Logo */
+  .logo {
+    width: 180px;
+    margin: 0 auto 15px;
+    display: block;
+  }
+
+  h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    color: #ffbf00;
+    text-shadow: 0 0 10px #ff9f00, 0 0 20px #ffbf00;
+    margin-bottom: 5px;
+  }
+  p.subtitle {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    color: #ffe38d;
+  }
+
+  /* Gái đẹp - hình minh họa */
+  .character {
+    width: 260px;
+    margin: 0 auto 20px;
+    animation: float 4s ease-in-out infinite;
+    border-radius: 20px;
+    box-shadow: 0 0 12px #ff9900;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-15px) }
+  }
+
+  /* Button */
+  button {
+    display: block;
+    width: 80%;
+    max-width: 320px;
+    margin: 12px auto;
+    padding: 14px 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    transition: 0.3s ease;
+    box-shadow: 0 0 8px #ffb300;
+  }
+  button.web {
+    background: #d0021b;
+  }
+  button.web:hover {
+    background: #a40010;
+  }
+  button.cskh {
+    background: #3a1f90;
+  }
+  button.cskh:hover {
+    background: #24135b;
+  }
+  button.download {
+    background: linear-gradient(90deg, #6f00ff, #ffbf00);
+    color: #301a00;
+    box-shadow: 0 0 20px #ffbf00;
+  }
+  button.download:hover {
+    filter: brightness(1.15);
+  }
+
+  /* QR code */
+  .qr-section {
+    margin-top: 25px;
+    display: none;
+    text-align: center;
+  }
+  .qr-section img {
+    width: 140px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px #ffb300;
+  }
+  .qr-text {
+    margin-top: 10px;
+    font-weight: 700;
+    color: #ffd85c;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 40px;
+    font-size: 13px;
+    color: #ffea7f;
+    text-shadow: 0 0 8px #ffbf00;
+  }
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+<div class="waves"></div>
+
+<div class="container">
+
+  <img src="https://i.imgur.com/mr7hMv8.png" alt="88i logo" class="logo" />
+
+  <h1>88i - Rước Lộc Về Nhà</h1>
+  <p class="subtitle">Sân chơi giải trí - Rồng bay phượng múa</p>
+
+  <img src="https://i.imgur.com/vtTp5wr.png" alt="Gái đẹp anime" class="character" />
+
+  <button class="web" onclick="location.href='https://app88i.com'">🔗 TRUY CẬP WEB</button>
+  <button class="cskh" onclick="location.href='https://zalo.me/CSKH88i'">🎧 CSKH ONLINE 24x7</button>
+  <button class="download" id="downloadBtn">⬇️ TẢI APP 88i</button>
+
+  <div class="qr-section" id="qrSection">
+    <img src="/images/QRCode.jpg" alt="QR Code tải app" />
+    <div class="qr-text">Quét mã QR để tải game</div>
+  </div>
+
+  <footer>© 2025 88i.com - Game Giải Trí Tài Lộc</footer>
+</div>
+
+<script>
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const ua = navigator.userAgent.toLowerCase();
+    const qr = document.getElementById('qrSection');
+
+    if (ua.indexOf('android') > -1) {
+      window.location.href = "https://app88i.com";
+    } else if (/(iphone|ipad|ipod)/.test(ua)) {
+      window.location.href = "https://app88i.com";
+    } else {
+      qr.style.display = 'block';
+    }
+  });
+</script>
+
+</body>
+</html>
